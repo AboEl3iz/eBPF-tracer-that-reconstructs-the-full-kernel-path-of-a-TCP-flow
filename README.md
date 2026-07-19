@@ -1,5 +1,11 @@
 # TCP Journey Explorer
 
+![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![eBPF](https://img.shields.io/badge/eBPF-2A2A2A?style=for-the-badge&logo=linux&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
+![Bubble Tea](https://img.shields.io/badge/Bubble_Tea-FF0055?style=for-the-badge&logo=go&logoColor=white)
+
 **A per-packet, per-connection eBPF tracer that reconstructs the full kernel path of a TCP flow: NIC → IRQ → SoftIRQ → netfilter/TCP stack → socket → scheduler wakeup → `recv()` return in userspace.**
 
 TCP Journey Explorer provides a high-resolution, causal timeline of where time is spent during network processing, breaking down latency and cost for every hop.
@@ -20,6 +26,14 @@ TCP Journey Explorer answers critical questions per packet or per connection:
 
 ---
 
+## 📸 Screenshots
+
+![TUI Dashboard 1](./screenshots/dashboard_1.png)
+<br/>
+![TUI Dashboard 2](./screenshots/dashboard_2.png)
+
+---
+
 ##  Architecture Overview
 
 *   **Kernel Space (C):** Leverages eBPF (libbpf, CO-RE) hooking into tracepoints and kprobes across the IRQ, network stack, and scheduler subsystems.
@@ -33,7 +47,6 @@ TCP Journey Explorer answers critical questions per packet or per connection:
 
 ##  Implementation Phases
 
-The development of TCP Journey Explorer is structured into distinct, testable phases. See [TCP_Phases_Tests.md](./TCP_Phases_Tests.md) for full details on testing methodologies and expected kernel hooks.
 
 *   **Phase 0 - Skeleton (The Wait Path):** Scheduler & syscall correlation.
 *   **Phase 1 - TCP Input Path:** Flow-scope integration (`tcp_v4_rcv` to `sock_def_readable`).
